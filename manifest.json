@@ -1,0 +1,12 @@
+{
+  "name": "BORUN RACING",
+  "short_name": "BORUN",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#101827",
+  "theme_color": "#101827",
+  "description": "Мобильная аркадная гонка BORUN RACING",
+  "icons": []
+}
