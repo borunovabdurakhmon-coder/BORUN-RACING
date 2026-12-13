@@ -53,20 +53,4 @@ if('serviceWorker'in navigator&&location.protocol.startsWith('http'))navigator.s
 draw();
 })();
 </script>
-</body></html>,c.x+8,c.y+19)}
-function hit(a,b){return a.x+8<b.x+b.w-8&&a.x+a.w-8>b.x+8&&a.y+10<b.y+b.h-10&&a.y+a.h-8>b.y+10}
-function end(){running=false;let newBest=score>best;if(newBest){best=score;localStorage.setItem('borun-racing-best',best)}bestEl.textContent=best;title.textContent='ГОНКА ОКОНЧЕНА';message.textContent='Твой счёт: '+score+(newBest?' — новый рекорд!':' — попробуй ещё раз!');startBtn.textContent='ЕЩЁ РАЗ';overlay.classList.remove('hidden')}
-function loop(){if(!running||paused)return;frame++;if(frame%Math.max(26,65-Math.floor(score/12))===0)spawn();speed=5+Math.min(5,score/80);cars.forEach(c=>c.y+=speed);cars=cars.filter(c=>c.y<H+100);for(const c of cars){if(hit(player,c)){end();draw();return}}if(frame%12===0){score++;scoreEl.textContent=score}draw();requestAnimationFrame(loop)}
-function begin(){cars=[];score=0;frame=0;speed=5;player.lane=1;player.x=road.x+laneW*1.5-24;scoreEl.textContent='0';paused=false;running=true;overlay.classList.add('hidden');draw();requestAnimationFrame(loop)}
-function setPause(){if(!running)return;paused=!paused;document.getElementById('pause').textContent=paused?'Продолжить':'Пауза';if(paused){title.textContent='ПАУЗА';message.textContent='Передохни — гонка ждёт.';startBtn.textContent='ПРОДОЛЖИТЬ';overlay.classList.remove('hidden')}else{overlay.classList.add('hidden');requestAnimationFrame(loop)}}
-startBtn.addEventListener('click',()=>{if(running&&paused){paused=false;overlay.classList.add('hidden');document.getElementById('pause').textContent='Пауза';requestAnimationFrame(loop)}else begin()});
-document.getElementById('left').addEventListener('pointerdown',e=>{e.preventDefault();move(-1)});document.getElementById('right').addEventListener('pointerdown',e=>{e.preventDefault();move(1)});
-document.getElementById('pause').addEventListener('click',setPause);
-document.getElementById('sound').addEventListener('click',e=>{sound=!sound;e.currentTarget.textContent='Звук: '+(sound?'вкл.':'выкл.')});
-document.addEventListener('keydown',e=>{if(e.key==='ArrowLeft'||e.key.toLowerCase()==='a')move(-1);if(e.key==='ArrowRight'||e.key.toLowerCase()==='d')move(1);if(e.key==='Escape')setPause()});
-let touchX=null;canvas.addEventListener('touchstart',e=>{touchX=e.touches[0].clientX},{passive:true});canvas.addEventListener('touchend',e=>{if(touchX===null)return;let dx=e.changedTouches[0].clientX-touchX;if(Math.abs(dx)>25)move(dx<0?-1:1);touchX=null},{passive:true});
-if('serviceWorker'in navigator&&location.protocol.startsWith('http'))navigator.serviceWorker.register('./sw.js').catch(()=>{});
-draw();
-})();
-</script>
 </body></html>
