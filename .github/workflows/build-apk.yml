@@ -4,6 +4,9 @@ on:
   push:
     paths:
       - 'app/**'
+      - 'index.html'
+      - 'manifest.json'
+      - 'sw.js'
       - '*.gradle'
       - 'settings.gradle'
       - 'gradle.properties'
