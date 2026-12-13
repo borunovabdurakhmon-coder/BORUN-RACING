@@ -20,7 +20,7 @@
 <main class="app">
 <header class="top"><div class="brand">BORUN <span>RACING</span></div><div class="stats"><div class="stat"><small>СЧЁТ</small><b id="score">0</b></div><div class="stat"><small>РЕКОРД</small><b id="best">0</b></div></div></header>
 <section class="game-wrap"><canvas id="game" width="450" height="700" aria-label="Игровая трасса"></canvas>
-<div class="overlay" id="overlay"><div class="dialog"><h1 id="messageTitle">ГОТОВ К ГОНКЕ?</h1><p id="message">Уворачивайся от машин, набирай очки и побей свой рекорд!</p><button class="btn" id="start">НАЧАТЬ ГОНКУ</button></div></div></section>
+<div class="overlay" id="overlay"><div class="dialog"><h1 id="messageTitle">ГОТОВ К ГОНКЕ?</h1><p id="message">Езжай сколько хочешь! При столкновении с другой машиной ты не проиграешь — просто продолжай гонку.</p><button class="btn" id="start">НАЧАТЬ ГОНКУ</button></div></div></section>
 <div class="controls"><button class="control" id="left" aria-label="Влево">◀</button><button class="control" id="right" aria-label="Вправо">▶</button></div>
 <div class="hint">Управление: кнопки или стрелки клавиатуры</div>
 <div class="bottom"><button class="secondary" id="sound">Звук: выкл.</button><button class="secondary" id="pause">Пауза</button></div>
@@ -40,7 +40,7 @@ function move(dir){if(!running||paused)return;player.lane=Math.max(0,Math.min(2,
 function spawn(){let lane=Math.floor(Math.random()*3);if(cars.some(c=>c.lane===lane&&c.y<170))return;let colors=['#f04f55','#42a5f5','#ab7cff','#4dd0a5','#eeeeee'];cars.push({lane,x:road.x+laneW*lane+laneW/2-24,y:-90,color:colors[Math.floor(Math.random()*colors.length)]})}
 function hit(a,b){return a.x+8<b.x+b.w-8&&a.x+a.w-8>b.x+8&&a.y+10<b.y+b.h-10&&a.y+a.h-8>b.y+10}
 function end(){running=false;let newBest=score>best;if(newBest){best=score;localStorage.setItem('borun-racing-best',best)}bestEl.textContent=best;title.textContent='ГОНКА ОКОНЧЕНА';message.textContent='Твой счёт: '+score+(newBest?' — новый рекорд!':' — попробуй ещё раз!');startBtn.textContent='ЕЩЁ РАЗ';overlay.classList.remove('hidden')}
-function loop(){if(!running||paused)return;frame++;if(frame%Math.max(26,65-Math.floor(score/12))===0)spawn();speed=5+Math.min(5,score/80);cars.forEach(c=>c.y+=speed);cars=cars.filter(c=>c.y<H+100);for(const c of cars){if(hit(player,c)){end();draw();return}}if(frame%12===0){score++;scoreEl.textContent=score}draw();requestAnimationFrame(loop)}
+function loop(){if(!running||paused)return;frame++;if(frame%Math.max(26,65-Math.floor(score/12))===0)spawn();speed=5+Math.min(5,score/80);cars.forEach(c=>c.y+=speed);cars=cars.filter(c=>c.y<H+100);cars=cars.filter(c=>!hit(player,c));if(frame%12===0){score++;scoreEl.textContent=score}draw();requestAnimationFrame(loop)}
 function begin(){cars=[];score=0;frame=0;speed=5;player.lane=1;player.x=road.x+laneW*1.5-24;scoreEl.textContent='0';paused=false;running=true;overlay.classList.add('hidden');draw();requestAnimationFrame(loop)}
 function setPause(){if(!running)return;paused=!paused;document.getElementById('pause').textContent=paused?'Продолжить':'Пауза';if(paused){title.textContent='ПАУЗА';message.textContent='Передохни — гонка ждёт.';startBtn.textContent='ПРОДОЛЖИТЬ';overlay.classList.remove('hidden')}else{overlay.classList.add('hidden');requestAnimationFrame(loop)}}
 startBtn.addEventListener('click',()=>{if(running&&paused){paused=false;overlay.classList.add('hidden');document.getElementById('pause').textContent='Пауза';requestAnimationFrame(loop)}else begin()});
