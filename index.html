@@ -29,7 +29,7 @@
 (()=>{
 const canvas=document.getElementById('game'),ctx=canvas.getContext('2d');
 const scoreEl=document.getElementById('score'),bestEl=document.getElementById('best'),overlay=document.getElementById('overlay'),title=document.getElementById('messageTitle'),message=document.getElementById('message'),startBtn=document.getElementById('start');
-const W=450,H=700,road={x:65,w:320},laneW:106.67;
+const W=450,H=700,road={x:65,w:320},laneW=106.67;
 let player={lane:1,x:road.x+laneW*1.5-24,y:565,w:48,h:82},cars=[],score=0,best=Number(localStorage.getItem('borun-racing-best')||0),running=false,paused=false,frame=0,speed=5,sound=false;
 bestEl.textContent=best;
 function rounded(x,y,w,h,r,color){ctx.fillStyle=color;ctx.beginPath();ctx.roundRect(x,y,w,h,r);ctx.fill()}
