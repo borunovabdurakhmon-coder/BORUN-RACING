@@ -34,6 +34,7 @@ public class MainActivity extends Activity {
         FrameLayout root = new FrameLayout(this);
         webView = new WebView(this);
         webView.setBackgroundColor(Color.rgb(16, 24, 39));
+        webView.clearCache(true);
         WebSettings settings = webView.getSettings();
         settings.setJavaScriptEnabled(true);
         settings.setDomStorageEnabled(true);
@@ -48,11 +49,7 @@ public class MainActivity extends Activity {
             FrameLayout.LayoutParams.MATCH_PARENT
         ));
         setContentView(root);
-        if (savedInstanceState != null) {
-            webView.restoreState(savedInstanceState);
-        } else {
-            webView.loadUrl("https://borunovabdurakhmon-coder.github.io/BORUN-RACING/");
-        }
+        webView.loadUrl("https://borunovabdurakhmon-coder.github.io/BORUN-RACING/?build=2");
     }
 
     @Override
