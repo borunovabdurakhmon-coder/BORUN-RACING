@@ -38,7 +38,7 @@ public class MainActivity extends Activity {
         root.addView(webView, new FrameLayout.LayoutParams(
             FrameLayout.LayoutParams.MATCH_PARENT, FrameLayout.LayoutParams.MATCH_PARENT));
         setContentView(root);
-        webView.loadUrl("https://borunovabdurakhmon-coder.github.io/BORUN-RACING/?build=3");
+        webView.loadUrl("https://borunovabdurakhmon-coder.github.io/BORUN-RACING/?build=4");
     }
     @Override protected void onSaveInstanceState(Bundle outState) {
         if (webView != null) webView.saveState(outState);
